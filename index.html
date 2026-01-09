@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Realistic Solar System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{
+  height:100vh;
+  background:radial-gradient(circle at top,#1a1f4b,#040410 70%);
+  overflow:hidden;color:#fff;
+  transition:transform .8s ease;
+}
+body.focus{transform:scale(1.08)}
+
+/* ===== STARS ===== */
+.stars{
+position:absolute;inset:0;
+background:
+radial-gradient(1px 1px at 20% 30%,#fff,transparent),
+radial-gradient(1px 1px at 70% 80%,#aaa,transparent),
+radial-gradient(2px 2px at 40% 60%,#777,transparent);
+animation:stars 120s linear infinite}
+@keyframes stars{to{transform:translateY(-2000px)}}
+
+/* ===== MENU ===== */
+.menu{
+position:fixed;left:20px;top:50%;
+transform:translateY(-50%);
+display:flex;flex-direction:column;gap:14px;z-index:10}
+.menu a{
+padding:12px 22px;color:#fff;text-decoration:none;
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(12px);
+border-radius:14px;
+box-shadow:0 0 20px rgba(0,255,255,.4);
+transition:.4s}
+.menu a:hover{transform:translateX(10px);box-shadow:0 0 35px cyan}
+
+/* ===== SOLAR SYSTEM ===== */
+.system{width:100%;height:100%;
+display:flex;align-items:center;justify-content:center}
+.sun{
+width:120px;height:120px;border-radius:50%;
+background:radial-gradient(circle,#ffeb3b,#ff5722);
+box-shadow:0 0 90px 40px orange;
+animation:pulse 3s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 130px red}}
+
+.orbit{
+position:absolute;border:1px dashed rgba(255,255,255,.1);
+border-radius:50%;animation:spin linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.orbit .planet{
+position:absolute;top:-18px;left:50%;
+transform:translateX(-50%);
+border-radius:50%;cursor:pointer;
+transition:.6s}
+
+/* ===== REALISTIC PLANETS ===== */
+.mercuryP{width:22px;height:22px;
+background:radial-gradient(circle,#9e9e9e,#555)}
+.venusP{width:28px;height:28px;
+background:radial-gradient(circle,#e6c27a,#a67c00)}
+.earthP{
+width:32px;height:32px;position:relative;
+background:radial-gradient(circle at 30% 30%,#4fc3f7,#0d47a1);
+box-shadow:0 0 25px #4fc3f7;
+overflow:hidden}
+.earthP::before{
+content:"";position:absolute;inset:-6px;
+background:
+radial-gradient(circle at 20% 40%,rgba(255,255,255,.6),transparent 40%),
+radial-gradient(circle at 70% 60%,rgba(255,255,255,.5),transparent 45%);
+animation:clouds 18s linear infinite}
+@keyframes clouds{to{transform:rotate(360deg)}}
+.earthP::after{
+content:"";position:absolute;inset:0;
+background:radial-gradient(circle at 75% 65%,rgba(255,215,0,.8),transparent 35%);
+mix-blend-mode:screen}
+
+.marsP{width:26px;height:26px;
+background:radial-gradient(circle,#c1440e,#6d1b0c)}
+.jupiterP{
+width:46px;height:46px;
+background:
+repeating-linear-gradient(
+to bottom,#d7b899 0 8px,#c89b6c 8px 16px)}
+.saturnP{
+width:40px;height:40px;background:#c7b279;position:relative}
+.saturnP::after{
+content:"";position:absolute;
+width:72px;height:16px;
+border:3px solid rgba(255,255,255,.7);
+border-radius:50%;
+top:12px;left:-16px;
+transform:rotateX(65deg);
+animation:ring 3s linear infinite}
+@keyframes ring{to{transform:rotateX(65deg) rotateZ(360deg)}}
+.uranusP{width:34px;height:34px;
+background:radial-gradient(circle,#aeeeee,#4dd0e1)}
+.neptuneP{width:34px;height:34px;
+background:radial-gradient(circle,#4f83ff,#1a237e)}
+
+.planet:hover{
+transform:translateX(-50%) scale(1.6);
+box-shadow:0 0 40px white}
+
+/* ===== ORBIT SIZE ===== */
+.mercury{width:180px;height:180px;animation-duration:6s}
+.venus{width:240px;height:240px;animation-duration:9s}
+.earth{width:300px;height:300px;animation-duration:12s}
+.mars{width:360px;height:360px;animation-duration:15s}
+.jupiter{width:440px;height:440px;animation-duration:20s}
+.saturn{width:520px;height:520px;animation-duration:25s}
+.uranus{width:600px;height:600px;animation-duration:30s}
+.neptune{width:680px;height:680px;animation-duration:35s}
+
+/* ===== INFO PANEL ===== */
+.info{
+position:fixed;right:-380px;top:50%;
+transform:translateY(-50%);
+width:340px;padding:20px;
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(16px);
+border-radius:22px;
+box-shadow:0 0 30px rgba(0,255,255,.5);
+transition:.6s}
+.info.show{right:30px}
+.info button{
+float:right;background:none;border:none;
+color:#fff;font-size:18px;cursor:pointer}
+
+/* ===== SOUND TOGGLE ===== */
+.sound{
+position:fixed;bottom:20px;right:20px;
+padding:10px 14px;border-radius:50%;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+cursor:pointer;box-shadow:0 0 20px cyan}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<nav class="menu">
+<a>Home</a><a>About</a><a>Planets</a><a>Contact</a>
+</nav>
+
+<div class="system">
+<div class="sun"></div>
+
+<div class="orbit mercury"><div class="planet mercuryP" data="Mercury"></div></div>
+<div class="orbit venus"><div class="planet venusP" data="Venus"></div></div>
+<div class="orbit earth"><div class="planet earthP" data="Earth"></div></div>
+<div class="orbit mars"><div class="planet marsP" data="Mars"></div></div>
+<div class="orbit jupiter"><div class="planet jupiterP" data="Jupiter"></div></div>
+<div class="orbit saturn"><div class="planet saturnP" data="Saturn"></div></div>
+<div class="orbit uranus"><div class="planet uranusP" data="Uranus"></div></div>
+<div class="orbit neptune"><div class="planet neptuneP" data="Neptune"></div></div>
+</div>
+
+<div class="info" id="info">
+<button onclick="closeInfo()">✖</button>
+<h2 id="name"></h2>
+<p id="details"></p>
+</div>
+
+<div class="sound" onclick="toggleSound()">🔊</div>
+
+<script>
+const planets=document.querySelectorAll('.planet');
+const info=document.getElementById('info');
+const name=document.getElementById('name');
+const details=document.getElementById('details');
+
+const data={
+Mercury:"Diameter: 4,879 km<br>Distance: 57.9 million km<br>Rotation: 59 days",
+Venus:"Diameter: 12,104 km<br>Distance: 108.2 million km<br>Thick atmosphere",
+Earth:"Diameter: 12,742 km<br>Distance: 149.6 million km<br>Life + water",
+Mars:"Diameter: 6,779 km<br>Red Planet",
+Jupiter:"Diameter: 139,820 km<br>Largest planet",
+Saturn:"Diameter: 116,460 km<br>Rings made of ice",
+Uranus:"Diameter: 50,724 km<br>Rotates sideways",
+Neptune:"Diameter: 49,244 km<br>Fastest winds"
+};
+
+planets.forEach(p=>{
+p.onclick=()=>{
+document.body.classList.add("focus");
+name.innerText=p.getAttribute("data");
+details.innerHTML=data[p.getAttribute("data")];
+info.classList.add("show");
+planets.forEach(x=>{
+x.style.filter=x===p?"none":"blur(2px)";
+x.style.transform=x===p?"translateX(-50%) scale(2)":"translateX(-50%) scale(.7)";
+});
+};
+});
+function closeInfo(){
+document.body.classList.remove("focus");
+info.classList.remove("show");
+planets.forEach(p=>{
+p.style.filter="none";
+p.style.transform="translateX(-50%) scale(1)";
+});
+}
+
+/* ===== Ambient Space Sound (Web Audio) ===== */
+let ctx,osc,playing=false;
+function toggleSound(){
+if(!playing){
+ctx=new AudioContext();
+osc=ctx.createOscillator();
+osc.type="sine";osc.frequency.value=40;
+osc.connect(ctx.destination);osc.start();
+playing=true;
+}else{
+osc.stop();ctx.close();playing=false;
+}
+}
+</script>
+</body>
+</html>
